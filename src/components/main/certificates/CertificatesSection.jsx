@@ -1,49 +1,87 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import certificates from "./certificatesData";
+import { useReveal } from "../../../hooks/useReveal";
+
+const recentCertificates = certificates.slice(0, 6);
 
 export default function CertificatesSection() {
+  const [ref, visible] = useReveal();
 
-    return (
-        <section id="certificates" className="bg-white py-16 px-6 font-sans">
-            <div className="max-w-7xl mx-auto flex flex-col gap-12 items-center justify-start w-full">
-                <div className="w-full text-center">
-                    <h2 className="text-3xl font-bold text-gray-900">Certifications & Credentials</h2>
-                    <p className="text-gray-500 text-sm mt-2">
-                        Verified certifications and professional accreditations earned over the years.
-                    </p>
+  return (
+    <section
+      id="certificates"
+      className="scroll-mt-16 bg-[var(--bg-page)] text-[var(--text-primary)] py-16 md:py-24 border-b border-[var(--border-hairline)] transition-colors duration-200"
+    >
+      <div
+        ref={ref}
+        className={`reveal-section ${visible ? "is-visible" : ""} max-w-6xl mx-auto px-6 space-y-8`}
+      >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-3">
+            <p className="font-mono text-xs text-[var(--accent-text)] tabular-nums">
+              05 · Certifications
+            </p>
+            <h2 className="text-3xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
+              Verified credentials
+            </h2>
+          </div>
+
+          <Link
+            to="/certificates"
+            className="group inline-flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150"
+          >
+            <span>View all {certificates.length} certificates</span>
+            <ArrowRight
+              size={16}
+              strokeWidth={1.5}
+              className="transition-transform duration-150 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
+
+        <div
+          className="bg-[var(--bg-card)] border border-[var(--border-hairline)] rounded-xl divide-y divide-[var(--border-hairline)]"
+          style={{ boxShadow: "var(--card-shadow)" }}
+        >
+          {recentCertificates.map((certificate, index) => (
+            <a
+              key={certificate.id}
+              href={certificate.image}
+              target="_blank"
+              rel="noreferrer"
+              className="group px-5 py-4 flex items-center justify-between gap-4 hover:bg-[var(--bg-raised)]/60 transition-colors duration-150 first:rounded-t-xl last:rounded-b-xl"
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums w-6 shrink-0">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-[var(--text-primary)] truncate">
+                    {certificate.title}
+                  </p>
+                  <p className="text-xs text-[var(--text-secondary)] truncate">
+                    {certificate.issuer}
+                  </p>
                 </div>
+              </div>
 
-                <div className="w-full flex justify-center">
-                    <Link
-                        to="/certificates"
-                        className="group relative block w-full max-w-sm rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
-                        aria-label="Browse all certificates"
-                    >
-                        {/* Image Container */}
-                        <div className="relative aspect-video overflow-hidden rounded-xl bg-gray-50 border border-gray-100 mb-4">
-                            <img
-                                src="/certificate_section.png"
-                                alt=""
-                                className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                            />
-                        </div>
-
-                        {/* Card Footer / Title area */}
-                        <div className="flex items-center justify-between">
-                            <div>
-                                <h3 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
-                                    Certificates
-                                </h3>
-                                <p className="text-sm text-gray-500">View all earned credentials</p>
-                            </div>
-
-                            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gray-50 text-gray-700 border border-gray-200 transition-all duration-300 group-hover:bg-blue-50 group-hover:text-blue-600 group-hover:border-blue-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                                <ArrowUpRight size={18} aria-hidden="true" />
-                            </span>
-                        </div>
-                    </Link>
-                </div>
-            </div>
-        </section>
-    );
+              <div className="flex items-center gap-4 shrink-0">
+                <span className="font-mono text-xs text-[var(--text-secondary)] tabular-nums">
+                  {certificate.year}
+                </span>
+                <ArrowUpRight
+                  size={16}
+                  strokeWidth={1.5}
+                  className="text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors duration-150"
+                  aria-hidden="true"
+                />
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

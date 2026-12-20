@@ -1,110 +1,118 @@
-import { Code2, Palette, Smartphone, Layers, Server, Database, Globe, Cpu, Layout, Sparkles, Cloud, ShieldCheck, Zap, TestTube, GitBranch, Bot } from "lucide-react";
 import { useState } from "react";
+import {
+  Code2,
+  Palette,
+  Smartphone,
+  Layers,
+  Server,
+  Database,
+  Globe,
+  Cpu,
+  Layout,
+  Workflow,
+  Cloud,
+  ShieldCheck,
+  Zap,
+  TestTube,
+  GitBranch,
+  Bot,
+} from "lucide-react";
+import { useReveal } from "../../../hooks/useReveal";
 
 const services = [
-  { id: 1, title: "Frontend Dev", icon: Code2 },
-  { id: 2, title: "UI/UX Design", icon: Palette },
-  { id: 3, title: "Mobile Apps", icon: Smartphone },
-  { id: 4, title: "Full-Stack", icon: Layers },
-  { id: 5, title: "Backend APIs", icon: Server },
-  { id: 6, title: "Databases", icon: Database },
-  { id: 7, title: "Web Apps", icon: Globe },
-  { id: 8, title: "Integrations", icon: Cpu },
-  { id: 9, title: "UI Kits", icon: Layout },
-  { id: 10, title: "AI Workflows", icon: Sparkles },
-  { id: 11, title: "Cloud & DevOps", icon: Cloud },
-  { id: 12, title: "Web Security", icon: ShieldCheck },
-  { id: 13, title: "Speed Optimization", icon: Zap },
-  { id: 14, title: "QA & Testing", icon: TestTube },
-  { id: 15, title: "CI/CD Pipelines", icon: GitBranch },
-  { id: 16, title: "AI Chatbots", icon: Bot },
+  { id: 1, title: "Frontend development", category: "Frontend", icon: Code2 },
+  { id: 2, title: "UI/UX design", category: "Frontend", icon: Palette },
+  { id: 3, title: "Mobile apps", category: "Frontend", icon: Smartphone },
+  { id: 4, title: "Full-stack apps", category: "Backend", icon: Layers },
+  { id: 5, title: "Backend APIs", category: "Backend", icon: Server },
+  { id: 6, title: "Databases", category: "Backend", icon: Database },
+  { id: 7, title: "Web apps", category: "Frontend", icon: Globe },
+  { id: 8, title: "Integrations", category: "Backend", icon: Cpu },
+  { id: 9, title: "UI kits", category: "Frontend", icon: Layout },
+  { id: 10, title: "AI workflows", category: "Cloud & AI", icon: Workflow },
+  { id: 11, title: "Cloud & DevOps", category: "Cloud & AI", icon: Cloud },
+  { id: 12, title: "Web security", category: "Cloud & AI", icon: ShieldCheck },
+  { id: 13, title: "Speed optimization", category: "Frontend", icon: Zap },
+  { id: 14, title: "QA & testing", category: "Cloud & AI", icon: TestTube },
+  { id: 15, title: "CI/CD pipelines", category: "Cloud & AI", icon: GitBranch },
+  { id: 16, title: "AI chatbots", category: "Cloud & AI", icon: Bot },
 ];
 
-// Split services into two rows
-const row1 = services.slice(0, 8);
-const row2 = services.slice(8, 16);
-
-// Duplicating exactly ONCE is all you need for a 50% shift loop
-const row1Extended = [...row1, ...row1];
-const row2Extended = [...row2, ...row2];
-
-const ServiceCard = ({ service }) => {
-  const Icon = service.icon;
-  return (
-    <div className="flex items-center gap-2.5 bg-[#f3f4f6] text-gray-800 text-sm font-medium px-4 py-3 rounded-xl whitespace-nowrap flex-shrink-0 hover:bg-gray-300 transition-colors">
-      <Icon className="w-4 h-4 text-purple-600" />
-      <span>{service.title}</span>
-    </div>
-  );
-};
+const categories = ["All", "Frontend", "Backend", "Cloud & AI"];
 
 export default function ServicesSection() {
-  const [isHovering, setIsHovering] = useState(false);
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [ref, visible] = useReveal();
+
+  const filtered =
+    activeCategory === "All"
+      ? services
+      : services.filter((s) => s.category === activeCategory);
 
   return (
-    <section id="services" className="bg-gray-50 py-16 px-6 font-sans overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="mb-12 w-full text-center">
-          <h2 className="text-3xl font-bold text-gray-900">Services</h2>
-          <p className="text-gray-500 text-sm mt-2">
-                      End-to-end development and design services tailored to your exact needs.
-                    </p>
-        </div>
+    <section
+      id="services"
+      className="scroll-mt-16 bg-[var(--bg-page)] text-[var(--text-primary)] py-16 md:py-24 border-b border-[var(--border-hairline)] transition-colors duration-200"
+    >
+      <div
+        ref={ref}
+        className={`reveal-section ${visible ? "is-visible" : ""} max-w-6xl mx-auto px-6 space-y-8`}
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-3">
+            <p className="font-mono text-xs text-[var(--accent-text)] tabular-nums">
+              02 · Services
+            </p>
+            <h2 className="text-3xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
+              Engineering & design capabilities
+            </h2>
+          </div>
 
-        <style>{`
-          @keyframes scroll-left {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-          }
-          @keyframes scroll-right {
-            0% { transform: translateX(-50%); }
-            100% { transform: translateX(0); }
-          }
-          .scroll-container {
-            display: flex;
-            gap: 1rem; /* Match your Tailwind gap-4 */
-            width: max-content;
-          }
-          .scroll-left {
-            animation: scroll-left 25s linear infinite;
-          }
-          .scroll-right {
-            animation: scroll-right 25s linear infinite;
-          }
-          .scroll-paused {
-            animation-play-state: paused;
-          }
-        `}</style>
-
-        {/* Row 1 - Left to Right */}
-        <div 
-          className="mb-6 overflow-hidden w-full dynamic-marquee"
-          onMouseEnter={() => setIsHovering(true)}
-          onMouseLeave={() => setIsHovering(false)}
-          onTouchStart={() => setIsHovering(true)}
-          onTouchEnd={() => setIsHovering(false)}
-        >
-          <div className={`scroll-container scroll-left ${isHovering ? 'scroll-paused' : ''}`}>
-            {row1Extended.map((service, idx) => (
-              <ServiceCard key={`row1-${idx}`} service={service} />
-            ))}
+          <div
+            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] self-start md:self-auto"
+            role="tablist"
+            aria-label="Filter capabilities"
+          >
+            {categories.map((category) => {
+              const isSelected = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveCategory(category)}
+                  className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer ${
+                    isSelected
+                      ? "bg-[var(--bg-raised)] text-[var(--text-primary)] border border-[var(--border-hairline)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent"
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Row 2 - Right to Left */}
-        <div 
-          className="overflow-hidden w-full dynamic-marquee"
-          onMouseEnter={() => setIsHovering(true)}
-          onMouseLeave={() => setIsHovering(false)}
-          onTouchStart={() => setIsHovering(true)}
-          onTouchEnd={() => setIsHovering(false)}
-        >
-          <div className={`scroll-container scroll-right ${isHovering ? 'scroll-paused' : ''}`}>
-            {row2Extended.map((service, idx) => (
-              <ServiceCard key={`row2-${idx}`} service={service} />
-            ))}
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {filtered.map((service) => {
+            const Icon = service.icon;
+            return (
+              <div
+                key={service.id}
+                className="h-12 px-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-raised)]/50 flex items-center gap-3 transition-colors duration-150"
+                style={{ boxShadow: "var(--card-shadow)" }}
+              >
+                <span className="w-5 flex items-center justify-center shrink-0 text-[var(--text-muted)]">
+                  <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+                </span>
+                <span className="text-sm font-normal text-[var(--text-primary)] truncate">
+                  {service.title}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
